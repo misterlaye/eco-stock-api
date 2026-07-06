@@ -1,3 +1,26 @@
 from django.db import models
 
-# Create your models here.
+
+class Warehouse(models.Model):
+    name = models.CharField(max_length=100)
+    location = models.CharField(max_length=255)
+    capacity = models.PositiveIntegerField()
+
+    def __str__(self):
+        return self.name
+
+
+class Product(models.Model):
+    class Status(models.TextChoices):
+        AVAILABLE = 'AVAILABLE', 'Disponible'
+        RESERVED = 'RESERVED', 'Réservé'
+        EXPIRED = 'EXPIRED', 'Périmé'
+
+    name = models.CharField(max_length=100)
+    quantity = models.PositiveIntegerField()
+    expiration_date = models.DateField()
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.AVAILABLE)
+    warehouse = models.ForeignKey(Warehouse, on_delete=models.CASCADE, related_name='products')
+
+    def __str__(self):
+        return f"{self.name} ({self.get_status_display()})"
