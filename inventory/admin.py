@@ -1,3 +1,11 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Warehouse, Product
+
+@admin.register(Warehouse)
+class WarehouseModelAdmin(admin.ModelAdmin):
+    list_display = ('name', 'location', 'capacity')
+
+@admin.register(Product)
+class ProductModelAdmin(admin.ModelAdmin):
+    list_display = ('name', 'quantity', 'expiration_date', 'status', 'warehouse')
