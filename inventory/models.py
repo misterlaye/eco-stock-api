@@ -17,7 +17,7 @@ class Warehouse(models.Model):
         return self.products.aggregate(total=Count('id'),
                                        available=Count('id', filter=Q(status=Product.Status.AVAILABLE, expiration_date__gte=today)),
                                        reserved=Count('id', filter=Q(status=Product.Status.RESERVED, expiration_date__gte=today)),
-                                       expired=Count('id', filter=Q(expiration_date_lt=today))
+                                       expired=Count('id', filter=Q(expiration_date__lt=today))
                                        )
 
 
@@ -38,15 +38,15 @@ class Product(models.Model):
     
     @property
     def is_expired(self):
-        return self.is_expiration_date < timezone.now().date()
+        return self.expiration_date < timezone.now().date()
     
     def save(self, *args, **kwargs):
-        if self.is_expired():
+        if self.is_expired:
             self.status = self.Status.EXPIRED
         super().save(*args, **kwargs)
     
     def transfer_to(self, warehouse):
-        if self.is_expired():
+        if self.is_expired:
             raise ValidationError('Impossible de déplacer un produit périmé.')
         self.warehouse = warehouse
         self.save()

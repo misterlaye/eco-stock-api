@@ -32,7 +32,7 @@ class ProductViewSet(viewsets.ModelViewSet):
         if not new_warehouse_id:
             return Response({"detail": "Le champ warehouse est requis."}, status=status.HTTP_400_BAD_REQUEST)
 
-            new_warehouse = get_object_or_404(Warehouse, pk=new_warehouse_id)
+        new_warehouse = get_object_or_404(Warehouse, pk=new_warehouse_id)
         
         try:
             product.transfer_to(new_warehouse)
