@@ -6,11 +6,11 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from .views import WarehouseViewSet, ProductViewSet
 
 router = DefaultRouter()
-router.register(r"warehouses", WarehouseViewSet, basename="warehouse")
-router.register(r"products", ProductViewSet, basename="product")
+router.register("warehouses", WarehouseViewSet, basename="warehouse")
+router.register("products", ProductViewSet, basename="product")
 
 urlpatterns = [
-    path("api/token/", TokenObtainPairView.as_view(), name="token-obtain-pair"),
-    path("api/token/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
-    path("api/", include(router.urls)),
+    path("token/", TokenObtainPairView.as_view(), name="token-obtain-pair"),
+    path("token/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
+    path("", include(router.urls)),
 ]
